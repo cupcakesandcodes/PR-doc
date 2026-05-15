@@ -1,0 +1,26 @@
+# Example .prdoc.yml
+# Place this in the root of your CODE repository.
+
+# The full GitHub repo name of your documentation repository
+docs_repo: your-org/your-docs-repo
+
+# Map code directories/files to documentation pages
+mappings:
+  - code: "src/api/**"
+    docs: "docs/api-reference.md"
+  - code: "src/auth/**"
+    docs: "docs/authentication.md"
+  - code: "src/payments/**"
+    docs: "docs/billing.md"
+  - code: "README.md"
+    docs: "docs/getting-started.md"
+
+# Files matching these patterns will be ignored (no doc update triggered)
+skip_patterns:
+  - "*.test.*"
+  - "*.spec.*"
+  - "*_test.py"
+  - "**/__tests__/**"
+
+# If a PR changes more files than this, skip it (too noisy for AI)
+max_files_threshold: 20
